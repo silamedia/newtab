@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f22">
+  <title>Мой пульт</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-right">
+        <span id="date" class="today"></span>
+        <span id="moonPhase" class="moon-phase" title="Фаза Луны на сегодня"></span>
+        <button id="importButton" class="button button-ghost" type="button" title="Выбрать ссылку из закладок Chrome">
+          <span aria-hidden="true">↧</span><span class="button-label">Выбрать закладку</span>
+        </button>
+      </div>
+      <div class="world-clocks" aria-label="Местное время">
+        <span class="world-clock"><span>Местное время</span><time>--:--</time></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span>МОЯ ТОЧКА ВХОДА</span><button id="nextQuoteButton" class="quote-next" type="button" title="Обновить фразу" aria-label="Обновить фразу">↻</button></div>
+        <h1 id="heroTitle">Всё важное — <em>в одном месте.</em></h1>
+        <p id="heroSubtitle">Открывайте нужные места за один клик.</p>
+        <form id="webSearchForm" class="web-search" role="search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="webSearch" type="search" aria-label="Поиск в Google" placeholder="Искать в Google" autocomplete="off">
+          <span class="search-hint">↵</span>
+        </form>
+      </section>
+
+      <section class="dashboard" aria-labelledby="dashboardTitle">
+        <div class="dashboard-head">
+          <h2 id="dashboardTitle" class="routes-title">МОИ МАРШРУТЫ <span id="cardCount" class="count"></span></h2>
+          <label class="card-filter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="cardFilter" type="search" placeholder="Найти карточку" aria-label="Найти карточку">
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+        <div id="sections" class="sections"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">✦</div>
+          <h3>Добавьте нужные ссылки</h3>
+          <p>Попробуйте другой запрос или добавьте свою карточку.</p>
+          <button id="emptyAddButton" class="button button-primary" type="button">Добавить карточку</button>
+        </div>
+        <div class="dashboard-actions">
+          <button id="addProjectButton" class="button button-ghost" type="button"><span aria-hidden="true">＋</span> Новый проект</button>
+          <button id="addButton" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Добавить карточку</button>
+          <button id="settingsButton" class="button button-ghost" type="button" title="Часы, слоганы и фон"><span aria-hidden="true">⚙</span> Настроить</button>
+        </div>
+      </section>
+    </main>
+    <footer>Проекты, карточки, слоганы и фон сохраняются в этом профиле Chrome.</footer>
+  </div>
+
+  <dialog id="cardDialog" class="card-dialog">
+    <form id="cardForm" method="dialog" novalidate>
+      <div class="dialog-top"><span class="section-kicker">НАСТРОЙКА ПУЛЬТА</span><button id="closeDialog" class="icon-button" type="button" aria-label="Закрыть">✕</button></div>
+      <h2 id="dialogTitle">Новая карточка</h2>
+      <label>Название<input id="titleInput" name="title" maxlength="60" required placeholder="Например, Пульт"></label>
+      <label>Ссылка<input id="urlInput" name="url" inputmode="url" required placeholder="https://example.com"></label>
+      <label>Проект<select id="sectionSelect" name="section"></select></label>
+      <label id="newSectionLabel" hidden>Название нового проекта<input id="newSectionInput" name="newSection" maxlength="40" placeholder="Например, Учёба"></label>
+      <p id="formError" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="deleteButton" class="button button-danger" type="button" hidden>Удалить</button><span class="spacer"></span><button id="cancelButton" class="button button-ghost" type="button">Отмена</button><button class="button button-primary" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="projectDialog" class="card-dialog" aria-labelledby="projectDialogTitle">
+    <form id="projectForm" method="dialog" novalidate>
+      <div class="dialog-top"><span class="section-kicker">МОИ МАРШРУТЫ</span><button id="closeProjectDialog" class="icon-button" type="button" aria-label="Закрыть">✕</button></div>
+      <h2 id="projectDialogTitle">Новый проект</h2>
+      <label>Название проекта<input id="projectNameInput" maxlength="40" required placeholder="Например, Учёба"></label>
+      <p id="projectError" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><span class="spacer"></span><button id="cancelProject" class="button button-ghost" type="button">Отмена</button><button class="button button-primary" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="bookmarksDialog" class="card-dialog bookmarks-dialog">
+    <div class="bookmarks-panel">
+      <div class="dialog-top"><span class="section-kicker">ЗАКЛАДКИ CHROME</span><button id="closeBookmarks" class="icon-button" type="button" aria-label="Закрыть">✕</button></div>
+      <h2>Выберите нужные ссылки</h2>
+      <input id="bookmarkSearch" type="search" placeholder="Искать по названию или адресу" aria-label="Искать среди закладок Chrome">
+      <p id="bookmarkStatus" class="bookmark-status"></p>
+      <div id="bookmarkResults" class="bookmark-results"></div>
+    </div>
+  </dialog>
+  <dialog id="settingsDialog" class="card-dialog settings-dialog" aria-labelledby="settingsTitle">
+    <div class="settings-panel">
+      <div class="dialog-top"><span class="section-kicker">ВАШ ПУЛЬТ</span><button id="closeSettings" class="icon-button" type="button" aria-label="Закрыть">✕</button></div>
+      <h2 id="settingsTitle">Настройки пульта</h2>
+      <section class="settings-section" aria-labelledby="clocksHeading">
+        <h3 id="clocksHeading">Города и часовые пояса</h3>
+        <p class="settings-note">Добавьте города, время которых хотите видеть на главной. Название можно задать своё, например «Нови-Сад» или «Команда».</p>
+        <div id="clockList" class="clock-list"></div>
+        <form id="clockForm" class="clock-form">
+          <label for="clockZone">Часовой пояс<select id="clockZone"></select></label>
+          <label for="clockName">Название · необязательно<input id="clockName" maxlength="40" placeholder="Например, Нови-Сад"></label>
+          <button class="button button-primary" type="submit">Добавить часы</button>
+        </form>
+      </section>
+      <section class="settings-section" aria-labelledby="quotesHeading">
+        <div class="settings-heading"><h3 id="quotesHeading">Фразы дня</h3><span id="quoteCount" class="settings-count"></span></div>
+        <p class="settings-note">Каждый день показывается новый мотиватор. Крупную фразу и подпись под ней можно менять вместе.</p>
+        <div id="quoteList" class="quote-list"></div>
+        <form id="quoteForm" class="quote-form">
+          <label for="newQuote">Крупная фраза</label>
+          <textarea id="newQuote" maxlength="180" rows="2" placeholder="Напишите свой мотиватор…" required></textarea>
+          <label for="newQuoteSubtitle">Подпись под фразой · необязательно</label>
+          <input id="newQuoteSubtitle" maxlength="180" placeholder="Например, маленький шаг тоже движение">
+          <button class="button button-primary" type="submit">Добавить в коллекцию</button>
+        </form>
+      </section>
+      <section class="settings-section" aria-labelledby="backgroundHeading">
+        <h3 id="backgroundHeading">Фоновая картинка</h3>
+        <div id="backgroundPreview" class="background-preview" role="img" aria-label="Предпросмотр фоновой картинки"></div>
+        <p id="backgroundStatus" class="settings-note">Сейчас: северное сияние</p>
+        <div class="background-actions">
+          <label class="button button-primary upload-button" for="backgroundFile">Выбрать свою картинку</label>
+          <input id="backgroundFile" type="file" accept="image/*" hidden>
+          <button id="resetBackground" class="button button-ghost" type="button">Вернуть северное сияние</button>
+        </div>
+      </section>
+      <section class="settings-section" aria-labelledby="backupHeading">
+        <h3 id="backupHeading">Резервная копия</h3>
+        <p class="settings-note">Проекты, карточки, часы, фразы и фон одним файлом. Файл сохраняется в «Загрузки».</p>
+        <div class="background-actions">
+          <button id="exportData" class="button button-primary" type="button">Сохранить в файл</button>
+          <label class="button button-ghost upload-button" for="importFile" style="color:#f5f2ec">Загрузить из файла</label>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Мой пульт — новая вкладка",
+  "version": "1.0.0",
+  "description": "Своя новая вкладка: проекты, карточки ссылок, фразы дня и фон. Настройки хранятся на вашем устройстве.",
+  "permissions": [
+    "storage",
+    "bookmarks"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  }
+}
